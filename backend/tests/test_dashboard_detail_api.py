@@ -180,21 +180,24 @@ def dashboard_match_setup():
 
         db.add_all([c1, c2, c3])
         db.commit()
+        jd_id = jd.id
+        c1_id = c1.id
+        c2_id = c2.id
+        c3_id = c3.id
 
-        # 4. Trigger match execution via API
-        resp = client.post(
-            "/api/match/run",
-            json={"jd_id": jd.id, "candidate_ids": [c1.id, c2.id, c3.id]},
-        )
-        assert resp.status_code == 201
-        run_data = resp.json()
+        # 4. Trigger match execution directly via MatchService
+        from app.services.match_service import MatchService
+        svc = MatchService(db)
+        run = svc.run_match(jd_id=jd_id, candidate_ids=[c1_id, c2_id, c3_id])
+        run_id = run.id
+        db.close()
 
         yield {
-            "jd_id": jd.id,
-            "run_id": run_data["id"],
-            "c1_id": c1.id,
-            "c2_id": c2.id,
-            "c3_id": c3.id,
+            "jd_id": jd_id,
+            "run_id": run_id,
+            "c1_id": c1_id,
+            "c2_id": c2_id,
+            "c3_id": c3_id,
         }
     finally:
         # Cleanup

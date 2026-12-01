@@ -78,7 +78,7 @@ On the Home page, point to the top notification banner or the Quick Demo section
 
 **Visual:**
 Dashboard table showing:
-- Rank 1: **Siddharth Reddy** (79.1%, Strong match)
+- Rank 1: **Siddharth Reddy** (81.8%, Strong match)
 - Rank 3: **Vikram Singh** (60.9%, Good match)
 - Rank 8: **Priya Patel** (29.1%, Weak match)
 
@@ -91,7 +91,7 @@ Dashboard table showing:
 **Spoken Script:**
 > *"Now let's examine why the engine ranked these candidates in this exact order. Let's compare three distinct profiles:*
 >
-> *First, our Rank #1 candidate, **Siddharth Reddy**, scoring **79.1%**. Siddharth is a textbook strong match. He brings 9.6 years of relevant enterprise Java experience against our 5-year requirement, earning a perfect 100% experience score. In the Skill Match section, our taxonomy recognized his expertise across Java, Spring Boot, Microservices, and Kafka, scoring 77.3%. His semantic duty alignment scored 63.8% because his previous work descriptions closely match our architectural responsibilities.*
+> *First, our Rank #1 candidate, **Siddharth Reddy**, scoring **81.8%**. Siddharth is a textbook strong match. He brings 9.6 years of relevant enterprise Java experience against our 5-year requirement, earning a perfect 100% experience score. In the Skill Match section, our taxonomy recognized his expertise across Java, Spring Boot, Microservices, and Kafka, scoring 77.3%. His semantic duty alignment scored 63.8% because his previous work descriptions closely match our architectural responsibilities. Finally, his title 'Lead Backend Engineer' scored a 100% domain match against our backend specification.*
 >
 > *Next, let's look at **Vikram Singh** at Rank #3 with **60.9%** ('Good match'). Vikram has nearly 6 years of solid backend experience and matches our core Java stack. However, his title relevance scored 0% because his previous titles were generalist software engineering roles, and he lacks our preferred cloud certifications, placing him deservedly in the Good tier.*
 >
@@ -120,7 +120,7 @@ On Siddharth Reddy's detail page, scroll to the **Skill Alignment** and **Factor
 ### Scene 5: Edge Case Resilience (5:15 – 6:15)
 
 **Visual:**
-Return to Dashboard. Point out the bottom candidate **Pooja Hegde** (Rank 12, 17.6%). Then open the file upload modal or explain scanned PDF handling.
+Return to Dashboard. Point out the bottom candidate **Pooja Hegde** (Rank 12, 6.6%). Then open the file upload modal or explain scanned PDF handling.
 
 **Action:**
 1. Highlight **Pooja Hegde** (Growth Marketing Lead).
@@ -129,7 +129,7 @@ Return to Dashboard. Point out the bottom candidate **Pooja Hegde** (Rank 12, 17
 **Spoken Script:**
 > *"Let's also look at our boundary test cases:*
 >
-> *At the very bottom of our leaderboard sits **Pooja Hegde** at **17.6%**. Pooja is an accomplished marketing professional with 7.5 years of experience. A flawed semantic search model might have given her a generic professional score. But our calibrated title threshold and domain requirements ensure she scores 0% on skills and 0% on title relevance, guaranteeing she never displaces any engineering candidate.*
+> *At the very bottom of our leaderboard sits **Pooja Hegde** at **6.6%**. Pooja is an accomplished marketing professional with 7.5 years of experience. A flawed semantic search model might have given her a generic professional score. But our domain requirements and title calibration ensure she scores 0% on technical skills, 0% on experience, 0% on title relevance, and capped qualification, guaranteeing she never displaces any engineering candidate.*
 >
 > *In addition, our ingestion pipeline handles format anomalies gracefully. When an applicant uploads a scanned or image-only PDF with zero text layer, our text extractor detects the missing text stream, raises an isolated ScannedPDFError, and alerts the recruiter without crashing the server or aborting the batch."*
 

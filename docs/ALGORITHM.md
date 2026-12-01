@@ -210,23 +210,22 @@ If Coverage_core_required < 25%:
 - **Contribution:** `0.10 * 100.0 = 10.00 pts`
 
 #### 5. Title Relevance Score (S_title)
-- Candidate normalized titles: "software architect", "java developer".
-- Max cosine against "Senior Java/Spring Boot Backend Developer" = 0.508.
-- Rescaled: `(0.508 - 0.30) / (0.75 - 0.30) * 100 = 46.2%`
-- **Score:** S_title = **46.2%**
-- **Contribution:** `0.05 * 46.2 = 2.31 pts`
+- Candidate titles checked: "Lead Backend Engineer", "Senior Software Architect".
+- Normalized domain tokens: "backend" vs JD domain tokens "java backend spring".
+- Direct domain token match ("backend" == "backend") -> S_title = **100.0%**
+- **Contribution:** `0.05 * 100.0 = 5.00 pts`
 
 ---
 
 ### Final Score Synthesis
 
 ```
-Final Score = 30.92 (Skill) + 15.95 (Semantic) + 20.00 (Experience) + 10.00 (Qualification) + 2.31 (Title)
-            = 79.18 -> 79.1%
+Final Score = 30.90 (Skill) + 15.90 (Semantic) + 20.00 (Experience) + 10.00 (Qualification) + 5.00 (Title)
+            = 81.80 -> 81.8%
 ```
 
-- **Knockout check:** Core required coverage is 77.3% (> 25% threshold) -> No knockout applied.
-- **Recommendation Band:** Score 79.1% >= 75.0% -> **"Strong match"** (Rank #1).
+- **Knockout check:** Core required coverage is 100.0% (> 25% threshold) -> No knockout applied.
+- **Recommendation Band:** Score 81.8% >= 75.0% -> **"Strong match"** (Rank #1).
 
 ---
 

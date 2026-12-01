@@ -15,4 +15,21 @@ const API = axios.create({
   },
 });
 
+// Interceptor for user-friendly network and connection errors
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (!error.response) {
+      // Network error or server offline
+      const customError = new Error(
+        "Backend unreachable. Please verify that the backend server is running."
+      );
+      customError.isNetworkError = true;
+      customError.originalError = error;
+      return Promise.reject(customError);
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default API;

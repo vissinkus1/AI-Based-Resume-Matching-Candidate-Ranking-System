@@ -157,22 +157,22 @@ Final Score = 0.40 * S_skill + 0.25 * S_sem + 0.20 * S_exp + 0.10 * S_qual + 0.0
 
 | Rank | Candidate | Relevant / Total Exp | Match Score | Recommendation Band | S_skill | S_sem | S_exp | S_qual | S_title |
 |:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **#1** | **Siddharth Reddy** | 9.6 / 9.6y | **79.1%** | Strong match | 77.3% | 63.8% | 100.0% | 100.0% | 46.2% |
-| **#2** | **Aravind Sharma** | 6.1 / 6.1y | **75.7%** | Strong match | 71.0% | 60.0% | 100.0% | 100.0% | 46.2% |
-| **#3** | **Vikram Singh** | 5.9 / 5.9y | **60.9%** | Good match | 47.2% | 47.9% | 100.0% | 100.0% | 0.0% |
-| **#4** | **Ananya Iyer** | 7.5 / 7.5y | **60.2%** | Good match | 43.8% | 49.4% | 100.0% | 100.0% | 7.2% |
-| **#5** | **Rahul Kapoor** | 3.9 / 3.9y | **49.0%** | Partial match | 29.6% | 43.1% | 78.0% | 100.0% | 15.2% |
-| **#6** | **Sneha Banerjee** | 3.5 / 3.5y | **48.9%** | Partial match | 32.9% | 44.2% | 70.0% | 100.0% | 12.1% |
-| **#7** | **Meera Deshmukh** | 0.0 / 5.5y | **29.9%** | Weak match | 9.4% | 34.1% | 30.0% | 100.0% | 32.5% |
-| **#8** | **Priya Patel** | 0.0 / 6.1y | **29.1%** | Weak match | 10.9% | 25.7% | 30.0% | 100.0% | 46.3% |
-| **#9** | **Rohit Verma** | 0.0 / 3.5y | **23.8%** | Weak match | 11.9% | 19.2% | 21.0% | 100.0% | 0.0% |
-| **#10** | **Deepak Nair** | 0.0 / 0.0y | **23.3%** | Weak match | 10.4% | 35.8% | 0.8% | 100.0% | 0.0% |
-| **#11** | **Dr. Kavita Krishnan** | 0.0 / 6.9y | **20.9%** | Weak match | 9.4% | 4.5% | 30.0% | 100.0% | 0.0% |
-| **#12** | **Pooja Hegde (Marketer)** | 0.0 / 7.5y | **17.6%** | Weak match | 0.0% | 6.5% | 30.0% | 100.0% | 0.0% |
+| **#1** | **Siddharth Reddy** | 9.6 / 9.6y | **81.8%** | Strong match | 77.3% | 63.8% | 100.0% | 100.0% | 100.0% |
+| **#2** | **Aravind Sharma** | 6.1 / 6.1y | **78.0%** | Strong match | 71.0% | 58.5% | 100.0% | 100.0% | 100.0% |
+| **#3** | **Ananya Iyer** | 7.5 / 7.5y | **61.3%** | Good match | 43.8% | 49.4% | 100.0% | 100.0% | 30.0% |
+| **#4** | **Vikram Singh** | 5.9 / 5.9y | **60.9%** | Good match | 47.2% | 47.9% | 100.0% | 100.0% | 0.0% |
+| **#5** | **Sneha Banerjee** | 3.5 / 3.5y | **47.8%** | Partial match | 32.9% | 42.3% | 70.0% | 100.0% | 0.0% |
+| **#6** | **Rahul Kapoor** | 3.9 / 3.9y | **47.8%** | Partial match | 29.6% | 41.8% | 78.0% | 100.0% | 0.0% |
+| **#7** | **Meera Deshmukh** | 0.0 / 5.5y | **31.1%** | Weak match | 9.4% | 32.7% | 0.0% | 100.0% | 65.0% |
+| **#8** | **Priya Patel** | 0.0 / 6.1y | **30.1%** | Weak match | 10.9% | 25.7% | 0.0% | 100.0% | 65.0% |
+| **#9** | **Deepak Nair** | 0.0 / 0.0y | **23.3%** | Weak match | 10.4% | 34.4% | 0.0% | 100.0% | 30.0% |
+| **#10** | **Rohit Verma** | 0.0 / 3.5y | **19.1%** | Weak match | 11.9% | 17.4% | 0.0% | 100.0% | 0.0% |
+| **#11** | **Dr. Kavita Krishnan** | 0.0 / 6.9y | **15.6%** | Weak match | 9.4% | 4.1% | 0.0% | 100.0% | 0.0% |
+| **#12** | **Pooja Hegde (Marketer)** | 0.0 / 7.5y | **6.6%** | Weak match | 0.0% | 6.5% | 0.0% | 20.0% | 0.0% |
 
 ### Domain Hierarchy Verification
-- **Technical Relevant Candidates Rank Above Off-Domain:** Priya Patel (React Developer, 29.1%, Rank #8) is strictly **+11.5%** above Pooja Hegde (Digital Marketer, 17.6%, Rank #12). In React JD, Priya ranks #1 (81.8%) and Pooja ranks #12 (16.0%).
-- **Cold vs Warm Execution Latency:** Cold execution: 1,472 ms. Warm execution (cached embeddings & LRU parse cache): **12.55 ms** (well below the <1,000 ms target).
+- **Technical Relevant Candidates Rank Above Off-Domain:** Priya Patel (React Developer, 30.1%, Rank #8) is strictly **+23.5%** above Pooja Hegde (Digital Marketer, 6.6%, Rank #12). In React JD, Priya ranks #1 (82.3%) and Pooja ranks #12 (5.0%).
+- **Cold vs Warm Execution Latency:** Cold execution: 1,489 ms. Warm execution (cached embeddings & LRU parse cache): **12.55 ms** (well below the <1,000 ms target).
 
 ---
 

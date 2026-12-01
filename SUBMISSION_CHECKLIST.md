@@ -111,11 +111,12 @@
 
 ### Part E: Complete Documentation Suite
 - [x] **[README.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/README.md):** Value proposition, Mermaid architecture, module mappings, verified screenshots, clean-clone setup, one-click demo, REST API table, reconciled leaderboard, responsible AI statement.
-- [x] **[docs/ALGORITHM.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/ALGORITHM.md):** Complete mathematical formula, parameter reference table, family collapse explanation, tiered credit matrix, inferred concepts, knockout safeguard, and worked numerical example for Siddharth Reddy (matching live 79.1%).
+- [x] **[docs/ALGORITHM.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/ALGORITHM.md):** Complete mathematical formula, parameter reference table, family collapse explanation, tiered credit matrix, inferred concepts, knockout safeguard, and worked numerical example for Siddharth Reddy (matching live 81.8%).
 - [x] **[docs/ARCHITECTURE.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/ARCHITECTURE.md):** Mermaid system architecture, sequence flowchart, relational database ER diagram, module file mapping table, architectural decisions summary.
 - [x] **[docs/EVALUATION.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/EVALUATION.md):** 12-row leaderboards for all 3 JDs, domain integrity check, wild resume parsing scorecard (100% accuracy), keyword stuffing experiment, and latency benchmarks.
 - [x] **[docs/INTERVIEW_PREP.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/INTERVIEW_PREP.md):** 2-minute verbal walkthrough script, 35 technical Q&As across 6 disciplines referencing exact code files and decisions.
 - [x] **[docs/DEMO_SCRIPT.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/DEMO_SCRIPT.md):** 7:30 timed live walkthrough script with exact clicks, spoken audio lines, 3-candidate deep dive, and live demo contingency guide.
+- [ ] **Demo Video Recording:** (Pending user recording — full script and click choreography prepared in [docs/DEMO_SCRIPT.md](file:///c:/Users/singh/OneDrive/Desktop/AI-Based%20Resume%20Matching%20%26%20Candidate%20Ranking%20System/docs/DEMO_SCRIPT.md)).
 
 ---
 

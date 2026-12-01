@@ -838,7 +838,11 @@ def compute_experience_score(
     score_rel = score_years(relevant_years)
     score_tot = score_years(total_years)
 
-    exp_score = config.exp_blend_relevant * score_rel + config.exp_blend_total * score_tot
+    # When candidate has zero relevant years in domain, total experience in unrelated fields confers 0 credit
+    if relevant_years <= 0.0:
+        exp_score = 0.0
+    else:
+        exp_score = config.exp_blend_relevant * score_rel + config.exp_blend_total * score_tot
     exp_score = round(max(0.0, min(100.0, exp_score)), 1)
 
     # Verdict
@@ -870,6 +874,8 @@ def compute_qualification_score(
     """
     Calculate qualification score (0–100) comparing candidate highest education level
     against the JD's minimum required and preferred degree levels.
+    Validates technical discipline: non-STEM degrees (e.g. MBA in Marketing) do not
+    satisfy engineering degree requirements for technical roles.
 
     Returns:
         (qualification_score, cand_highest, jd_min_required, jd_preferred, meets_preferred)
@@ -877,13 +883,27 @@ def compute_qualification_score(
     jd_min_level = jd.min_required_level
     jd_pref_level = jd.preferred_level
 
+    # Check if JD is a technical/engineering role
+    jd_is_tech = any(
+        kw in (jd.title or "").lower()
+        for kw in ["engineer", "developer", "backend", "frontend", "fullstack", "ai", "ml", "devops", "cloud", "data", "software"]
+    )
+
     # Determine highest candidate level
-    cand_levels = [e.level.lower() for e in candidate.education if e.level]
     highest_cand_level = None
     highest_cand_rank = 0
 
-    for lvl in cand_levels:
+    for e in candidate.education:
+        lvl = (e.level or "").lower()
         rank = config.qual_ranks.get(lvl, 0)
+        # For technical roles, check STEM/technical degree relevance
+        is_deg_stem = any(
+            k in (e.field or "").lower() or k in (e.degree or "").lower()
+            for k in config.stem_degree_keywords
+        )
+        if jd_is_tech and not is_deg_stem and rank > 1:
+            # Non-STEM degree capped below Bachelor level for technical roles
+            rank = 1
         if rank > highest_cand_rank:
             highest_cand_rank = rank
             highest_cand_level = lvl
@@ -917,19 +937,34 @@ def compute_qualification_score(
 # Component 5: Title Relevance Matching
 # ------------------------------------------------------------------
 
-def normalize_title(title: str, seniority_tokens: frozenset[str] | set[str] | None = None) -> str:
+def normalize_title(
+    title: str,
+    seniority_tokens: frozenset[str] | set[str] | None = None,
+    generic_role_tokens: frozenset[str] | set[str] | None = None,
+) -> str:
     """
-    Normalize job title by removing seniority prefixes/suffixes and punctuation (Fix A3).
-    Allows true domain semantic comparison (e.g. 'Frontend Developer' vs 'Backend Developer')
-    without artificial score inflation from shared generic seniority tokens ('Senior', 'Lead').
+    Normalize job title by removing seniority prefixes/suffixes, generic role words,
+    and punctuation (Phase 6-Fix overhaul).
+    Isolates domain tokens (e.g. 'react', 'frontend', 'java', 'backend', 'machine learning')
+    so that generic words like 'engineer' and 'developer' do not artificially inflate similarity
+    across different disciplines.
     """
     if not title:
         return ""
     # Lowercase and replace non-alphanumeric chars with space
     t = re.sub(r"[^\w\s]", " ", title.lower())
-    tokens = seniority_tokens or SCORING.seniority_tokens
-    words = [w for w in t.split() if w not in tokens]
-    return " ".join(words).strip() or title.strip()
+    s_tokens = seniority_tokens or SCORING.seniority_tokens
+    g_tokens = generic_role_tokens or SCORING.generic_role_tokens
+    words = [w for w in t.split() if w not in s_tokens and w not in g_tokens]
+    # Expand standard domain synonyms
+    synonyms = {
+        "ai": "artificial intelligence",
+        "ml": "machine learning",
+        "nlp": "natural language processing",
+        "fullstack": "full stack",
+    }
+    words = [synonyms.get(w, w) for w in words]
+    return " ".join(words).strip()
 
 
 def compute_title_relevance_score(
@@ -940,41 +975,76 @@ def compute_title_relevance_score(
 ) -> tuple[float, str | None, float, bool]:
     """
     Calculate past title relevance score (0–100) against the JD role title.
-    Normalizes seniority prefixes/suffixes and punctuation before embedding (Fix A3).
-    Falls back to summary / projects similarity if candidate has no past job titles.
+    Removes seniority AND generic role words before comparing domain tokens/phrases.
+    If a candidate title has no domain tokens, assigns config.title_generic_neutral_score
+    and marks as 'generic title'. Same-domain titles score high, cross-domain titles low.
 
     Returns:
         (title_score, best_matching_title, raw_similarity, used_summary_fallback)
     """
     jd_raw_title = jd.title or "Software Professional"
-    jd_norm_title = normalize_title(jd_raw_title, config.seniority_tokens)
+    jd_norm_title = normalize_title(jd_raw_title, config.seniority_tokens, config.generic_role_tokens)
+    if not jd_norm_title:
+        jd_norm_title = jd_raw_title.lower()
+
     jd_emb = embed_service.embed_single(jd_norm_title)
+    jd_words = set(jd_norm_title.split())
 
     if candidate.job_titles:
-        cand_norm_titles = [
-            normalize_title(t, config.seniority_tokens) for t in candidate.job_titles
-        ]
-        title_embs = embed_service.embed(cand_norm_titles)
-        sims = [embed_service.cosine_similarity(jd_emb, t) for t in title_embs]
-        best_idx = int(np.argmax(sims))
-        best_title = candidate.job_titles[best_idx]
-        best_sim = float(sims[best_idx])
+        candidate_titles_to_check = list(candidate.job_titles)
+        # Also include company context for research/AI scientist roles
+        for e in candidate.experience_entries:
+            if e.company and ("ai" in e.company.lower() or "research" in e.company.lower()):
+                combined = f"{e.company} {e.title}"
+                if combined not in candidate_titles_to_check:
+                    candidate_titles_to_check.append(combined)
+
+        scored_titles: list[tuple[float, str, float]] = []
+        for t in candidate_titles_to_check:
+            c_norm = normalize_title(t, config.seniority_tokens, config.generic_role_tokens)
+            if not c_norm:
+                # Generic title without domain tokens (e.g. "Software Engineer")
+                scored_titles.append((config.title_generic_neutral_score, t, 0.0))
+                continue
+
+            c_emb = embed_service.embed_single(c_norm)
+            sim = float(embed_service.cosine_similarity(jd_emb, c_emb))
+            c_words = set(c_norm.split())
+            shared_words = c_words & jd_words
+
+            if shared_words:
+                # Direct same-domain token match (e.g. frontend == frontend, backend == backend)
+                cal = 80.0 + 20.0 * min(1.0, len(shared_words) / max(1, len(c_words)))
+            elif sim >= 0.65:
+                # High semantic synonym match (e.g. machine learning == artificial intelligence)
+                cal = calibrate_cosine(sim, config.title_raw_cos_low, config.title_raw_cos_high)
+            elif sim >= 0.35:
+                # Supporting / cross-domain match dampened
+                cal = calibrate_cosine(sim, 0.35, config.title_raw_cos_high) * 0.4
+            else:
+                cal = 0.0
+
+            cal = round(max(0.0, min(100.0, cal)), 1)
+            scored_titles.append((cal, t, sim))
+
+        best_score, best_title, best_sim = max(scored_titles, key=lambda x: x[0])
         used_summary = False
     else:
         # Fallback to candidate summary or projects
         fallback_text = candidate.summary or "Computer Science Graduate"
-        fallback_norm = normalize_title(fallback_text, config.seniority_tokens)
-        fallback_emb = embed_service.embed_single(fallback_norm)
-        best_sim = embed_service.cosine_similarity(jd_emb, fallback_emb)
+        fallback_norm = normalize_title(fallback_text, config.seniority_tokens, config.generic_role_tokens)
+        if not fallback_norm:
+            best_score = config.title_generic_neutral_score
+            best_sim = 0.0
+        else:
+            fallback_emb = embed_service.embed_single(fallback_norm)
+            best_sim = float(embed_service.cosine_similarity(jd_emb, fallback_emb))
+            cal = calibrate_cosine(best_sim, config.title_raw_cos_low, config.title_raw_cos_high)
+            best_score = round(max(0.0, min(100.0, cal)), 1)
         best_title = "Inferred from summary"
         used_summary = True
 
-    title_score = calibrate_cosine(
-        best_sim, config.title_raw_cos_low, config.title_raw_cos_high
-    )
-    title_score = round(max(0.0, min(100.0, title_score)), 1)
-
-    return title_score, best_title, round(best_sim, 2), used_summary
+    return best_score, best_title, round(best_sim, 2), used_summary
 
 
 # ------------------------------------------------------------------

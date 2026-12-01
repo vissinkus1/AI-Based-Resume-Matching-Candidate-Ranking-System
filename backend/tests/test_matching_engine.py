@@ -367,7 +367,10 @@ def test_knockout_cap_applied():
     """If core required skill coverage is < 25%, final score is capped at 35.0."""
     jd = ParsedJD(
         title="Senior Java Developer",
-        required_skills=["Java", "Spring Boot", "Microservices", "Kafka", "PostgreSQL"],
+        required_skills=[
+            "Java", "Spring Boot", "Microservices", "Kafka",
+            "PostgreSQL", "Redis", "Distributed Systems", "Cassandra"
+        ],
         preferred_skills=["Docker", "AWS"],
         min_experience_years=5.0,
         max_experience_years=8.0,
@@ -376,33 +379,33 @@ def test_knockout_cap_applied():
         responsibilities=["Build enterprise microservices with Java and Spring Boot"],
     )
 
-    # Candidate has adjacent engineering experience and strong degree/title,
-    # giving uncapped score > 50, but ZERO core required skills in Java/Spring/Kafka
+    # Candidate has database experience giving uncapped score > 35,
+    # but core required skill coverage is only 1/8 (12.5% < 25% threshold)
     candidate = ParsedResume(
-        name="Frontend Engineer",
-        email="frontend@example.com",
+        name="Database Engineer",
+        email="db@example.com",
         phone="555-0100",
         skills=[
+            ResumeSkill(name="PostgreSQL", category="database", confidence="strong", tier="core"),
             ResumeSkill(name="Git", category="tools", confidence="strong", tier="supporting"),
-            ResumeSkill(name="HTML", category="frontend", confidence="strong", tier="core"),
         ],
         total_experience_years=6.0,
         experience_entries=[
             ExperienceEntry(
-                title="Senior Frontend Engineer",
+                title="Database Engineer",
                 company="Enterprise Global",
                 start_date="2018-01",
                 end_date="2024-01",
                 months=72,
-                description="Senior engineer building enterprise microservices and user interfaces with high scalability.",
-                skills_in_entry=["Git"],
+                description="Database engineer maintaining PostgreSQL databases for scalable enterprise services.",
+                skills_in_entry=["PostgreSQL", "Git"],
             )
         ],
         education=[
             EducationEntry(degree="Master of Science", level="master")
         ],
-        job_titles=["Senior Frontend Engineer"],
-        summary="Senior engineer with 6+ years building scalable software products and microservices.",
+        job_titles=["Database Engineer"],
+        summary="Database engineer with 6+ years managing PostgreSQL database infrastructure.",
     )
 
     result = match(jd, candidate)

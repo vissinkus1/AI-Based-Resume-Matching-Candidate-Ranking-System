@@ -123,6 +123,14 @@ class ScoringWeights:
     qual_score_two_below: float = 20.0       # Two or more levels below required
     qual_score_none_detected: float = 30.0   # Degree required but none detected
     qual_score_no_requirement: float = 100.0 # No degree required by JD
+    # STEM degree keywords used to ensure technical degree alignment
+    stem_degree_keywords: frozenset[str] = field(
+        default_factory=lambda: frozenset({
+            "computer", "technology", "engineering", "information",
+            "science", "software", "mathematics", "physics", "electronics",
+            "data", "statistics", "analytics", "mca", "bca", "b.tech", "m.tech",
+        })
+    )
 
     # ------------------------------------------------------------------
     # 6. Title Relevance Parameters
@@ -134,6 +142,14 @@ class ScoringWeights:
             "associate", "trainee", "intern", "head", "director", "vp",
         })
     )
+    # Generic role tokens stripped during title domain extraction
+    generic_role_tokens: frozenset[str] = field(
+        default_factory=lambda: frozenset({
+            "engineer", "developer", "software", "programmer", "consultant",
+            "specialist", "associate",
+        })
+    )
+    title_generic_neutral_score: float = 30.0   # Neutral score for titles without domain tokens
     title_raw_cos_low: float = 0.30
     title_raw_cos_high: float = 0.75
 

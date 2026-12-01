@@ -614,3 +614,21 @@ Verification & Tests:
   - [x] `SUBMISSION_CHECKLIST.md`: Verified all requirements complete.
   - [x] Automated test suites verified.
   - [x] Frontend production build passing: 0 errors.
+
+
+## Phase 6-Fix — Regressions, Evidence and Honest Docs
+
+**Status:** ✅ DONE
+
+### Checklist
+- [x] Fixed name extraction regression on DOCX files (`_extract_docx` reads body elements in true document order). Priya Patel parses with 100% accuracy and 0 warnings.
+- [x] Re-evaluated parser accuracy on original 12 resumes: Name 100%, Email 100%, Phone 100%, Experience 100%, Education 100%, Skill Recall 87.7% (matching Phase 2 benchmark).
+- [x] Candidate debug prints executed for Rohit Verma (AI/ML & React), Sneha Banerjee (React), and Ananya Iyer (React). Verified true skills and resolved swapped row artifact.
+- [x] Title component overhaul: stripped generic role tokens (engineer, developer, software) alongside seniority tokens; direct domain matches award 80-100%, cross-domain dampened to 0-10%, generic titles receive neutral score 30.0.
+- [x] Ground-truth ranking sanity tests written in `backend/tests/test_ranking_sanity.py` (5 passing tests). Verified: Rohit & Kavita top 2 on AI/ML, Priya/Meera/Sneha/Ananya top on React, Aravind/Siddharth/Vikram/Ananya/Sneha top on Java, Pooja strictly last on all 3 JDs.
+- [x] Reconciled matching engine output across all 3 JDs with Tier Agreement = 100.0% and Spearman rank correlation (+0.867 Java, +0.958 React, +0.818 AI/ML).
+- [x] Verified wild resume parsing accuracy: Name 100%, Email 100%, Phone 100%, Degree 100%, Experience 100%, Scanned PDF 100%, Duplicate 100%.
+- [x] 15-file upload resilience verified: 13 valid resumes parsed cleanly, 2 invalid (.txt and >5MB) reported isolated errors.
+- [x] 50-candidate batch matching benchmarked at 1,488.97 ms (29.78 ms per candidate).
+- [x] Honest documentation pass: keyword stuffing accurately reported as "dampened, not eliminated" with uncorroborated skill penalty mitigation documented; reconciliation root cause explained.
+- [x] Frontend build verified: 0 errors, 0 warnings.

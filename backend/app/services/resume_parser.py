@@ -322,11 +322,22 @@ def _extract_name(text: str, filename: str, nlp) -> tuple[str, list[str]]:
                 if not any(w.lower() in _NON_NAME_WORDS for w in ent_words):
                     return ent.text.strip(), warnings
 
-    # Fallback to cleaned filename
+    # Fallback to cleaned filename (last resort: strip numeric prefixes, candidate, underscores, and role words)
     clean_stem = Path(filename).stem
-    # Remove words like resume, cv, draft, etc.
-    clean_stem = re.sub(r"(?i)[-_]?(?:resume|cv|curriculum_vitae|profile)[-_]?", " ", clean_stem)
-    clean_stem = re.sub(r"[-_]+", " ", clean_stem).strip()
+    # Replace separators with spaces first
+    clean_stem = re.sub(r"[-_.]+", " ", clean_stem)
+    # Remove candidate / cand with optional digits
+    clean_stem = re.sub(r"(?i)\b(?:candidate|cand)\s*\d*\b", " ", clean_stem)
+    # Remove leading or standalone numbers
+    clean_stem = re.sub(r"^\s*\d+\s*", " ", clean_stem)
+    clean_stem = re.sub(r"\b\d+\b", " ", clean_stem)
+    # Remove role and resume words
+    clean_stem = re.sub(
+        r"(?i)\b(?:react|java|aiml|ai|ml|python|frontend|backend|fullstack|devops|engineer|developer|resume|cv|curriculum\s*vitae|profile|draft)\b",
+        " ",
+        clean_stem,
+    )
+    clean_stem = re.sub(r"\s+", " ", clean_stem).strip()
     clean_stem = " ".join(w.capitalize() for w in clean_stem.split())
 
     warnings.append("Candidate name inferred from filename")

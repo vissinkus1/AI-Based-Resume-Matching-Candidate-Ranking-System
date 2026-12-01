@@ -22,6 +22,10 @@
       "AWS",
       "Git",
       "CI/CD"
+    ],
+    "domain": "java_backend",
+    "suitable_for": [
+      "java"
     ]
   },
   "candidate_02_priya_patel_react.docx": {
@@ -45,6 +49,10 @@
       "Git",
       "Figma",
       "REST API"
+    ],
+    "domain": "react_frontend",
+    "suitable_for": [
+      "react"
     ]
   },
   "candidate_03_rohit_verma_aiml.pdf": {
@@ -71,6 +79,10 @@
       "Git",
       "Linux",
       "FastAPI"
+    ],
+    "domain": "ai_ml",
+    "suitable_for": [
+      "aiml"
     ]
   },
   "candidate_04_ananya_iyer_fullstack.docx": {
@@ -99,6 +111,11 @@
       "Docker",
       "Git",
       "CI/CD"
+    ],
+    "domain": "fullstack",
+    "suitable_for": [
+      "java",
+      "react"
     ]
   },
   "candidate_05_deepak_nair_fresher.pdf": {
@@ -120,6 +137,10 @@
       "Git",
       "GitHub",
       "Linux"
+    ],
+    "domain": "frontend_fresher",
+    "suitable_for": [
+      "react"
     ]
   },
   "candidate_06_vikram_singh_overlap.docx": {
@@ -143,6 +164,10 @@
       "PostgreSQL",
       "Microservices",
       "Git"
+    ],
+    "domain": "cloud_backend",
+    "suitable_for": [
+      "java"
     ]
   },
   "candidate_07_meera_deshmukh_gap.pdf": {
@@ -164,6 +189,10 @@
       "Git",
       "Webpack",
       "REST API"
+    ],
+    "domain": "react_frontend",
+    "suitable_for": [
+      "react"
     ]
   },
   "candidate_08_siddharth_reddy_senior.docx": {
@@ -192,6 +221,10 @@
       "Git",
       "REST API",
       "Microservices"
+    ],
+    "domain": "java_backend",
+    "suitable_for": [
+      "java"
     ]
   },
   "candidate_09_kavita_krishnan_data_nlp.pdf": {
@@ -217,6 +250,10 @@
       "Docker",
       "Git",
       "Linux"
+    ],
+    "domain": "ai_ml",
+    "suitable_for": [
+      "aiml"
     ]
   },
   "candidate_10_pooja_hegde_marketer.docx": {
@@ -225,7 +262,9 @@
     "phone": "+91 98450 12345",
     "total_experience_years": 7.3,
     "education_level": "master",
-    "skills": []
+    "skills": [],
+    "domain": "marketing",
+    "suitable_for": []
   },
   "candidate_11_rahul_kapoor_devops.pdf": {
     "name": "Rahul Kapoor",
@@ -247,6 +286,10 @@
       "Prometheus",
       "Grafana",
       "Python"
+    ],
+    "domain": "devops_cloud",
+    "suitable_for": [
+      "java"
     ]
   },
   "candidate_12_sneha_banerjee_react_java.pdf": {
@@ -266,6 +309,11 @@
       "REST API",
       "Git",
       "Docker"
+    ],
+    "domain": "fullstack",
+    "suitable_for": [
+      "java",
+      "react"
     ]
   }
 }

@@ -215,14 +215,22 @@ def _extract_title(text: str, sections: dict[str, str]) -> str | None:
 # Skills extraction
 # ------------------------------------------------------------------
 
+_matcher_cache: dict[int, tuple[PhraseMatcher, dict[str, str]]] = {}
+
+
 def _build_phrase_matcher(nlp) -> tuple[PhraseMatcher, dict[str, str]]:
     """
     Build a spaCy PhraseMatcher loaded with all taxonomy phrases.
+    Cached by vocab ID for high-throughput batch extraction.
 
     Returns:
         (matcher, span_to_canonical): The matcher and a mapping from
         lowercased phrase text → canonical skill name.
     """
+    vocab_id = id(nlp.vocab)
+    if vocab_id in _matcher_cache:
+        return _matcher_cache[vocab_id]
+
     taxonomy = get_taxonomy()
     matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
     span_to_canonical: dict[str, str] = {}
@@ -238,6 +246,7 @@ def _build_phrase_matcher(nlp) -> tuple[PhraseMatcher, dict[str, str]]:
         # Use canonical name as the matcher rule ID
         matcher.add(skill_entry.canonical, patterns)
 
+    _matcher_cache[vocab_id] = (matcher, span_to_canonical)
     return matcher, span_to_canonical
 
 

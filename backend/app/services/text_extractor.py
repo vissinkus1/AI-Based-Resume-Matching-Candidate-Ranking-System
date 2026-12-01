@@ -17,6 +17,8 @@ try:
 except ImportError:
     import fitz                # Fallback
 from docx import Document      # python-docx
+from docx.text.paragraph import Paragraph
+from docx.table import Table
 
 from app.core.exceptions import (
     UnsupportedFileTypeError,
@@ -160,10 +162,10 @@ def _extract_pdf(file_bytes: bytes, filename: str) -> str:
 
 def _extract_docx(file_bytes: bytes, filename: str) -> str:
     """
-    Extract text from a DOCX file using python-docx.
+    Extract text from a DOCX file using python-docx in document order.
 
-    Extracts from headers, paragraphs, and table cells so that
-    all resume content (including contact tables and sidebars) is captured.
+    Extracts from headers, paragraphs, and table cells in their true chronological
+    document sequence so that header tables, sidebars, and body content are preserved.
     """
     import io
 
@@ -182,25 +184,25 @@ def _extract_docx(file_bytes: bytes, filename: str) -> str:
                 if text and text not in parts:
                     parts.append(text)
 
-    # 2. Main paragraphs
-    for para in doc.paragraphs:
-        text = para.text.strip()
-        if text:
-            parts.append(text)
-
-    # 3. Tables (row by row, cell by cell)
-    for table in doc.tables:
-        for row in table.rows:
-            # Extract distinct cell texts to avoid duplicates from merged cells
-            seen_cells = set()
-            cell_texts = []
-            for cell in row.cells:
-                t = cell.text.strip()
-                if t and t not in seen_cells:
-                    seen_cells.add(t)
-                    cell_texts.append(t)
-            if cell_texts:
-                parts.append(" | ".join(cell_texts))
+    # 2. Main body elements in chronological document order
+    for el in doc.element.body:
+        if el.tag.endswith("p"):
+            p = Paragraph(el, doc)
+            text = p.text.strip()
+            if text:
+                parts.append(text)
+        elif el.tag.endswith("tbl"):
+            t = Table(el, doc)
+            for row in t.rows:
+                seen_cells = set()
+                cell_texts = []
+                for cell in row.cells:
+                    c_text = cell.text.strip()
+                    if c_text and c_text not in seen_cells:
+                        seen_cells.add(c_text)
+                        cell_texts.append(c_text)
+                if cell_texts:
+                    parts.append(" | ".join(cell_texts))
 
     return "\n".join(parts)
 
